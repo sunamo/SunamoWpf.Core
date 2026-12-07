@@ -1,0 +1,181 @@
+﻿// UI of SunamoPasswordBoxDictionary is built in code (BuildUi) so `dotnet watch` hot reload can refresh it live.
+using Binding = System.Windows.Data.Binding;
+using Border = System.Windows.Controls.Border;
+using Brushes = System.Windows.Media.Brushes;
+using Button = System.Windows.Controls.Button;
+using Color = System.Windows.Media.Color;
+using Condition = System.Windows.Condition;
+using ControlTemplate = System.Windows.Controls.ControlTemplate;
+using DataTrigger = System.Windows.DataTrigger;
+using DynamicResourceExtension = System.Windows.DynamicResourceExtension;
+using FrameworkElementFactory = System.Windows.FrameworkElementFactory;
+using Grid = System.Windows.Controls.Grid;
+using KeyboardNavigation = System.Windows.Input.KeyboardNavigation;
+using KeyboardNavigationMode = System.Windows.Input.KeyboardNavigationMode;
+using MultiTrigger = System.Windows.MultiTrigger;
+using PanningMode = System.Windows.Controls.PanningMode;
+using PasswordBox = System.Windows.Controls.PasswordBox;
+using RelativeSource = System.Windows.Data.RelativeSource;
+using RelativeSourceMode = System.Windows.Data.RelativeSourceMode;
+using ResourceDictionary = System.Windows.ResourceDictionary;
+using ScrollBarVisibility = System.Windows.Controls.ScrollBarVisibility;
+using ScrollViewer = System.Windows.Controls.ScrollViewer;
+using Setter = System.Windows.Setter;
+using SolidColorBrush = System.Windows.Media.SolidColorBrush;
+using Stylus = System.Windows.Input.Stylus;
+using SystemColors = System.Windows.SystemColors;
+using TemplateBindingExtension = System.Windows.TemplateBindingExtension;
+using TextBlock = System.Windows.Controls.TextBlock;
+using TextBox = System.Windows.Controls.TextBox;
+using Thickness = System.Windows.Thickness;
+using Trigger = System.Windows.Trigger;
+using UiXaml = global::SunamoWpf.UiXaml;
+using UiHotReload = global::SunamoWpf.UiHotReload;
+
+namespace SunamoWpf.Merged.Controls.Text;
+
+public sealed partial class SunamoPasswordBoxDictionary : ResourceDictionary, global::SunamoWpf.IRebuildableUi
+{
+    public SunamoPasswordBoxDictionary()
+    {
+        BuildUi();
+        UiHotReload.Register(this);
+    }
+
+    /// <summary>Builds the whole layout in code and applies all properties; safe to call repeatedly.</summary>
+    public void BuildUi()
+    {
+        Clear();
+        MergedDictionaries.Clear();
+        var style1 = new global::System.Windows.Style(typeof(Button));
+        var controlTemplate1 = new ControlTemplate(typeof(Button));
+        var factory1 = new FrameworkElementFactory(typeof(Grid));
+        var factory2 = new FrameworkElementFactory(typeof(Border));
+        factory2.Name = "PasswordRevealGlyphBorder";
+        factory2.SetValue(global::System.Windows.FrameworkElement.NameProperty, "PasswordRevealGlyphBorder");
+        factory2.SetValue(Border.BackgroundProperty, Brushes.Transparent);
+        factory2.SetValue(Border.MarginProperty, new Thickness(0, 1, 0, 1));
+        factory2.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(Button.BorderThicknessProperty));
+        var factory3 = new FrameworkElementFactory(typeof(TextBlock));
+        factory3.Name = "GlyphElement";
+        factory3.SetValue(global::System.Windows.FrameworkElement.NameProperty, "GlyphElement");
+        factory3.SetValue(TextBlock.ForegroundProperty, Brushes.Black);
+        factory3.SetValue(TextBlock.VerticalAlignmentProperty, global::System.Windows.VerticalAlignment.Center);
+        factory3.SetValue(TextBlock.HorizontalAlignmentProperty, global::System.Windows.HorizontalAlignment.Center);
+        factory3.SetValue(TextBlock.TextProperty, "\uE052");
+        factory3.SetValue(TextBlock.FontFamilyProperty, new global::System.Windows.Media.FontFamily("Segoe UI Symbol"));
+        factory3.SetValue(TextBlock.MarginProperty, new Thickness(3, 0, 3, 0));
+        factory3.SetValue(TextBlock.FontSizeProperty, new TemplateBindingExtension(Button.FontSizeProperty));
+        factory2.AppendChild(factory3);
+        factory1.AppendChild(factory2);
+        controlTemplate1.VisualTree = factory1;
+        var dataTrigger1 = new DataTrigger { Binding = new Binding("IsMouseOver") { ElementName = "GlyphElement" }, Value = true };
+        var setter1 = new Setter(Border.BackgroundProperty, Brushes.Gainsboro, "PasswordRevealGlyphBorder");
+        dataTrigger1.Setters.Add(setter1);
+        controlTemplate1.Triggers.Add(dataTrigger1);
+        var dataTrigger2 = new DataTrigger { Binding = new Binding("IsPressed") { RelativeSource = new RelativeSource(RelativeSourceMode.Self) }, Value = true };
+        var setter2 = new Setter(Border.BackgroundProperty, Brushes.Black, "PasswordRevealGlyphBorder");
+        dataTrigger2.Setters.Add(setter2);
+        var setter3 = new Setter(TextBlock.ForegroundProperty, Brushes.White, "GlyphElement");
+        dataTrigger2.Setters.Add(setter3);
+        controlTemplate1.Triggers.Add(dataTrigger2);
+        var setter4 = new Setter(Button.TemplateProperty, controlTemplate1);
+        style1.Setters.Add(setter4);
+        this["RevealButtonExtendedStyle"] = style1;
+        var style2 = new global::System.Windows.Style(typeof(PasswordBox));
+        style2.BasedOn = (global::System.Windows.Style)new global::System.Windows.FrameworkElement().TryFindResource(typeof(PasswordBox));
+        var setter5 = new Setter(PasswordBox.PasswordCharProperty, UiXaml.Convert<global::System.Char>("●"));
+        style2.Setters.Add(setter5);
+        var setter6 = new Setter(PasswordBox.BackgroundProperty, new DynamicResourceExtension(SystemColors.WindowBrushKey));
+        style2.Setters.Add(setter6);
+        var setter7 = new Setter(PasswordBox.ForegroundProperty, new DynamicResourceExtension(SystemColors.ControlTextBrushKey));
+        style2.Setters.Add(setter7);
+        var setter8 = new Setter(KeyboardNavigation.TabNavigationProperty, KeyboardNavigationMode.None);
+        style2.Setters.Add(setter8);
+        var setter9 = new Setter(PasswordBox.HorizontalContentAlignmentProperty, global::System.Windows.HorizontalAlignment.Left);
+        style2.Setters.Add(setter9);
+        var setter10 = new Setter(PasswordBox.FocusVisualStyleProperty, null);
+        style2.Setters.Add(setter10);
+        var setter11 = new Setter(PasswordBox.AllowDropProperty, true);
+        style2.Setters.Add(setter11);
+        var setter12 = new Setter(ScrollViewer.PanningModeProperty, PanningMode.VerticalFirst);
+        style2.Setters.Add(setter12);
+        var setter13 = new Setter(Stylus.IsFlicksEnabledProperty, false);
+        style2.Setters.Add(setter13);
+        var controlTemplate2 = new ControlTemplate(typeof(PasswordBox));
+        var factory4 = new FrameworkElementFactory(typeof(Grid));
+        var factory5 = new FrameworkElementFactory(typeof(Border));
+        factory5.Name = "border";
+        factory5.SetValue(global::System.Windows.FrameworkElement.NameProperty, "border");
+        factory5.SetValue(Border.BorderBrushProperty, new TemplateBindingExtension(PasswordBox.BorderBrushProperty));
+        factory5.SetValue(Border.BorderThicknessProperty, new TemplateBindingExtension(PasswordBox.BorderThicknessProperty));
+        factory5.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(PasswordBox.BackgroundProperty));
+        factory5.SetValue(Border.SnapsToDevicePixelsProperty, true);
+        var factory6 = new FrameworkElementFactory(typeof(Grid));
+        foreach (var columnWidth in new[] { new global::System.Windows.GridLength(1, global::System.Windows.GridUnitType.Star), global::System.Windows.GridLength.Auto, global::System.Windows.GridLength.Auto })
+        {
+            var column = new FrameworkElementFactory(typeof(global::System.Windows.Controls.ColumnDefinition));
+            column.SetValue(global::System.Windows.Controls.ColumnDefinition.WidthProperty, columnWidth);
+            factory6.AppendChild(column);
+        }
+        var factory7 = new FrameworkElementFactory(typeof(ScrollViewer));
+        factory7.Name = "PART_ContentHost";
+        factory7.SetValue(global::System.Windows.FrameworkElement.NameProperty, "PART_ContentHost");
+        factory7.SetValue(ScrollViewer.FocusableProperty, false);
+        factory7.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+        factory7.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+        factory6.AppendChild(factory7);
+        var factory8 = new FrameworkElementFactory(typeof(TextBox));
+        factory8.Name = "RevealedPassword";
+        factory8.SetValue(global::System.Windows.FrameworkElement.NameProperty, "RevealedPassword");
+        factory8.SetValue(TextBox.BorderThicknessProperty, new Thickness(0));
+        factory8.SetValue(TextBox.IsReadOnlyProperty, true);
+        factory8.SetValue(TextBox.VerticalAlignmentProperty, new TemplateBindingExtension(PasswordBox.VerticalContentAlignmentProperty));
+        factory8.SetValue(TextBox.VerticalContentAlignmentProperty, global::System.Windows.VerticalAlignment.Center);
+        factory8.SetValue(TextBox.PaddingProperty, new TemplateBindingExtension(PasswordBox.PaddingProperty));
+        factory8.SetValue(TextBox.MarginProperty, new TemplateBindingExtension(PasswordBox.PaddingProperty));
+        factory8.SetValue(TextBox.BackgroundProperty, new TemplateBindingExtension(PasswordBox.BackgroundProperty));
+        factory8.SetValue(TextBox.VisibilityProperty, global::System.Windows.Visibility.Hidden);
+        factory6.AppendChild(factory8);
+        var factory9 = new FrameworkElementFactory(typeof(Button));
+        factory9.Name = "PART_RevealButton";
+        factory9.SetValue(global::System.Windows.FrameworkElement.NameProperty, "PART_RevealButton");
+        factory9.SetValue(Grid.ColumnProperty, 1);
+        factory9.SetValue(Button.SnapsToDevicePixelsProperty, true);
+        factory9.SetValue(Button.StyleProperty, style1);
+        factory9.SetValue(Button.VisibilityProperty, global::System.Windows.Visibility.Visible);
+        factory6.AppendChild(factory9);
+        factory5.AppendChild(factory6);
+        factory4.AppendChild(factory5);
+        controlTemplate2.VisualTree = factory4;
+        var dataTrigger3 = new DataTrigger { Binding = new Binding("IsPressed") { ElementName = "PART_RevealButton" }, Value = true };
+        var setter14 = new Setter(TextBox.VisibilityProperty, global::System.Windows.Visibility.Visible, "RevealedPassword");
+        dataTrigger3.Setters.Add(setter14);
+        controlTemplate2.Triggers.Add(dataTrigger3);
+        var dataTrigger4 = new DataTrigger { Binding = new Binding("Text.Length") { ElementName = "RevealedPassword" }, Value = 0 };
+        var setter15 = new Setter(Button.VisibilityProperty, global::System.Windows.Visibility.Collapsed, "PART_RevealButton");
+        dataTrigger4.Setters.Add(setter15);
+        controlTemplate2.Triggers.Add(dataTrigger4);
+        var trigger1 = new Trigger { Property = PasswordBox.IsEnabledProperty, Value = false };
+        var setter16 = new Setter(Border.OpacityProperty, 0.56, "border");
+        trigger1.Setters.Add(setter16);
+        controlTemplate2.Triggers.Add(trigger1);
+        var trigger2 = new Trigger { Property = PasswordBox.IsMouseOverProperty, Value = true };
+        var setter17 = new Setter(Border.BorderBrushProperty, new SolidColorBrush(Color.FromArgb(0xFF, 0x7E, 0xB4, 0xEA)), "border");
+        trigger2.Setters.Add(setter17);
+        controlTemplate2.Triggers.Add(trigger2);
+        var trigger3 = new Trigger { Property = PasswordBox.IsFocusedProperty, Value = true };
+        var setter18 = new Setter(Border.BorderBrushProperty, Brushes.Yellow, "border");
+        trigger3.Setters.Add(setter18);
+        controlTemplate2.Triggers.Add(trigger3);
+        var setter19 = new Setter(PasswordBox.TemplateProperty, controlTemplate2);
+        style2.Setters.Add(setter19);
+        var multiTrigger1 = new MultiTrigger();
+        multiTrigger1.Conditions.Add(new Condition { Property = PasswordBox.IsInactiveSelectionHighlightEnabledProperty, Value = true });
+        multiTrigger1.Conditions.Add(new Condition { Property = PasswordBox.IsSelectionActiveProperty, Value = false });
+        var setter20 = new Setter(PasswordBox.SelectionBrushProperty, new DynamicResourceExtension(SystemColors.InactiveSelectionHighlightBrushKey));
+        multiTrigger1.Setters.Add(setter20);
+        style2.Triggers.Add(multiTrigger1);
+        this[typeof(PasswordBox)] = style2;
+    }
+}

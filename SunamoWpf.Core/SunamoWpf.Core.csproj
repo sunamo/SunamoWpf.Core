@@ -36,9 +36,6 @@
     <PackageReference Include="System.Management" Version="10.0.8" />
     <PackageReference Include="TextCopy" Version="6.2.1" />
   </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Merged\Controls\Controls\DropDownButtonDictionary.xaml" />
-  </ItemGroup>
   <!-- Excluded from the namespace normalization step of the publish tooling (namespaces are intentionally kept as-is). -->
   <ItemGroup>
     <None Remove="Merged\**" />
